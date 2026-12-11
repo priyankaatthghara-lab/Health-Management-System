@@ -24,10 +24,18 @@ healthcaremanagementjava/
 ├── .gitignore                                 # Excludes compiled classes and local DB files
 ├── run.bat                                    # One-click Windows compile & launch script
 ├── run.sh                                     # One-click Linux/macOS compile & launch script
+├── test.bat                                   # One-click Windows automated test runner
+├── test.sh                                    # One-click Linux/macOS automated test runner
 ├── lib/
 │   └── h2-2.2.224.jar                         # Embedded pure-Java H2 JDBC driver
 ├── sql/
 │   └── schema.sql                             # SQL DDL schema reference
+├── docs/
+│   ├── LifeLink_Review2_Presentation.pdf      # Review 2 presentation slides
+│   ├── LifeLink_Review2_Presentation.html     # Source HTML slides
+│   └── screenshots/                           # UI screenshots (dashboard, donors, inventory, requests)
+├── test/
+│   └── com/lifelink/LifeLinkTestSuite.java    # Standalone automated test suite
 └── src/
     └── com/lifelink/
         ├── Main.java                          # Application entry point
@@ -106,6 +114,17 @@ java -cp "out:lib/h2-2.2.224.jar" com.lifelink.Main
 ```
 
 On first launch, `DatabaseManager` automatically creates the local H2 database in `./data/lifelink_db` and seeds sample donors, blood units, and hospital requests.
+
+### Running Automated Tests
+**Windows:**
+```bat
+test.bat
+```
+**Linux / macOS:**
+```bash
+chmod +x test.sh
+./test.sh
+```
 
 ---
 
