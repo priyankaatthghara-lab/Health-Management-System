@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>LifeLink — Review 2 Presentation</title>
+  <style>
+    @page {
+      size: 1280px 720px;
+      margin: 0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      color: #0f172a;
+      background: #e2e8f0;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    .slide {
+      width: 1280px;
+      height: 720px;
+      background: #ffffff;
+      padding: 44px 56px;
+      position: relative;
+      page-break-after: always;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .slide:last-child { page-break-after: auto; }
+
+    /* Title Slide */
+    .slide-title {
+      background: linear-gradient(135deg, #7f1d1d 0%, #991b1b 55%, #b91c1c 100%);
+      color: #ffffff;
+      justify-content: center;
+    }
+    .badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.16);
+      border: 1px solid rgba(255,255,255,0.35);
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.6px;
+      margin-bottom: 22px;
+    }
+    .slide-title h1 { font-size: 52px; font-weight: 800; line-height: 1.15; margin-bottom: 16px; }
+    .slide-title p.sub { font-size: 22px; color: #fee2e2; margin-bottom: 36px; max-width: 900px; line-height: 1.4; }
+    .meta-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 12px; }
+    .meta-box {
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.22);
+      border-radius: 10px;
+      padding: 16px 20px;
+    }
+    .meta-box .lbl { font-size: 12px; text-transform: uppercase; color: #fecaca; letter-spacing: 0.8px; }
+    .meta-box .val { font-size: 15px; font-weight: 600; margin-top: 6px; word-break: break-all; }
+
+    /* Header & Footer */
+    .hdr {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      border-bottom: 3px solid #b91c1c;
+      padding-bottom: 12px;
+      margin-bottom: 22px;
+    }
+    .hdr h2 { font-size: 28px; font-weight: 700; color: #991b1b; }
+    .hdr span { font-size: 14px; color: #64748b; font-weight: 600; }
+    .ftr {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: #64748b;
+      border-top: 1px solid #e2e8f0;
+      padding-top: 10px;
+      margin-top: 14px;
+    }
+
+    .content { flex: 1; display: flex; flex-direction: column; gap: 18px; }
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; flex: 1; }
+    .three-col { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .card {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 18px 20px;
+    }
+    .card h3 { font-size: 17px; color: #991b1b; margin-bottom: 10px; font-weight: 700; }
+    .card ul { padding-left: 20px; font-size: 15px; line-height: 1.55; color: #334155; }
+    .card li { margin-bottom: 6px; }
+    .code-box {
+      background: #0f172a;
+      color: #e2e8f0;
+      font-family: Consolas, monospace;
+      font-size: 13px;
+      line-height: 1.5;
+      padding: 16px;
+      border-radius: 10px;
+      white-space: pre;
+    }
+    .arch-flow {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-top: 6px;
+    }
+    .arch-box {
+      background: #fff1f2;
+      border: 2px solid #fda4af;
+      border-radius: 10px;
+      padding: 14px;
+      text-align: center;
+    }
+    .arch-box strong { display: block; color: #991b1b; font-size: 15px; margin-bottom: 6px; }
+    .arch-box span { font-size: 13px; color: #334155; }
+
+    .er-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .er-table { border: 2px solid #991b1b; border-radius: 8px; overflow: hidden; background: #fff; }
+    .er-head { background: #991b1b; color: #fff; padding: 10px 14px; font-weight: 700; font-size: 15px; }
+    .er-body { padding: 10px 14px; font-family: Consolas, monospace; font-size: 13px; line-height: 1.65; color: #1e293b; }
+
+    .shot-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; flex: 1; align-items: start; }
+    .shot-card {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 12px;
+      text-align: center;
+    }
+    .shot-card img {
+      width: 100%;
+      height: 365px;
+      object-fit: contain;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      background: #fff;
+    }
+    .shot-card p { margin-top: 8px; font-size: 14px; font-weight: 600; color: #334155; }
+    .pill {
+      display: inline-block;
+      background: #dcfce7;
+      color: #166534;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- SLIDE 1: TITLE -->
+  <section class="slide slide-title">
+    <div>
+      <span class="badge">GUVI | HCL HACKATHON — REVIEW 2 SUBMISSION</span>
+      <h1>LifeLink: Blood Donation &amp; Healthcare Management Platform</h1>
+      <p class="sub">
+        A modular Java Swing &amp; JDBC desktop platform for donor eligibility screening,
+        real-time blood inventory tracking, ABO/Rh compatibility matching, and urgency-based hospital request triage.
+      </p>
+      <div class="meta-grid">
+        <div class="meta-box">
+          <div class="lbl">Technology Stack</div>
+          <div class="val">Java 21 (JDK), Swing UI, JDBC, Embedded H2 SQL</div>
+        </div>
+        <div class="meta-box">
+          <div class="lbl">Cost &amp; Deployment</div>
+          <div class="val">100% Free &amp; Open-Source (Zero External Server)</div>
+        </div>
+        <div class="meta-box">
+          <div class="lbl">GitHub Repository</div>
+          <div class="val">github.com/priyankaatthghara-lab/Health-Management-System</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 2: PROBLEM & SOLUTION -->
+  <section class="slide">
+    <div class="hdr">
+      <h2>1. Problem Understanding &amp; Solution Design</h2>
+      <span>Healthcare Management Domain</span>
+    </div>
+    <div class="content">
+      <div class="two-col">
+        <div class="card">
+          <h3>Healthcare Challenges Addressed</h3>
+          <ul>
+            <li><strong>Manual Donor Screening:</strong> Delays and errors checking age (18–65), weight (&ge;50 kg), and 90-day cooldown periods.</li>
+            <li><strong>Blood Wastage &amp; Expiry:</strong> Lack of automated expiry monitoring leads to expired units remaining in active stock.</li>
+            <li><strong>Slow Emergency Triage:</strong> Critical hospital requests need immediate prioritization over routine requests.</li>
+            <li><strong>Compatibility Complexity:</strong> Selecting safe ABO/Rh compatible donor units under time pressure.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>LifeLink Platform Solution</h3>
+          <ul>
+            <li><strong>Automated Eligibility Engine:</strong> Validates donor rules via <code>Eligible</code> interface and throws <code>IneligibleDonorException</code>.</li>
+            <li><strong>FEFO + Compatibility Matching:</strong> Issues oldest non-expired compatible units first using <code>EnumSet</code> ABO/Rh rules.</li>
+            <li><strong>PriorityQueue Triage:</strong> Orders pending requests strictly by <code>CRITICAL &gt; HIGH &gt; NORMAL</code> and timestamp.</li>
+            <li><strong>Background Audit Thread:</strong> <code>InventorySyncWorker</code> sweeps expired bags and flags low-stock blood groups every 15s.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Zero-Cost, Portable Architecture</h3>
+        <p style="font-size:15px; color:#334155;">
+          Uses pure-Java embedded <strong>H2 SQL Database</strong> via standard JDBC (<code>lib/h2-2.2.224.jar</code>). Reviewers can clone and launch immediately using <code>run.bat</code> / <code>run.sh</code> without installing MySQL or cloud services.
+        </p>
+      </div>
+    </div>
+    <div class="ftr"><span>LifeLink — Blood Donation &amp; Healthcare Management</span><span>Slide 2 / 8</span></div>
+  </section>
+
+  <!-- SLIDE 3: PROJECT STRUCTURE & ARCHITECTURE -->
+  <section class="slide">
+    <div class="hdr">
+      <h2>2. Project Structure &amp; Layered Architecture</h2>
+      <span>Modular Package Design</span>
+    </div>
+    <div class="content">
+      <div class="arch-flow">
+        <div class="arch-box">
+          <strong>UI Layer (Swing)</strong>
+          <span>MainFrame, DashboardPanel, DonorPanel, InventoryPanel, RequestPanel</span>
+        </div>
+        <div class="arch-box">
+          <strong>Service Layer</strong>
+          <span>BloodBankService, InventorySyncWorker, Eligible, Identifiable</span>
+        </div>
+        <div class="arch-box">
+          <strong>DAO Layer (JDBC)</strong>
+          <span>DatabaseManager, GenericDAO, DonorDAO, InventoryDAO, RequestDAO</span>
+        </div>
+        <div class="arch-box">
+          <strong>Embedded H2 DB</strong>
+          <span>donors, blood_inventory, blood_requests (ACID Transactions)</span>
+        </div>
+      </div>
+      <div class="two-col">
+        <div class="code-box">healthcaremanagementjava/
+├── README.md              # Setup, requirements &amp; run guide
+├── run.bat / run.sh       # One-click build &amp; launch
+├── test.bat / test.sh     # Automated test runner
+├── lib/h2-2.2.224.jar     # Embedded JDBC driver
+├── sql/schema.sql         # SQL DDL schema
+├── docs/screenshots/      # UI captures
+├── src/com/lifelink/
+│   ├── Main.java
+│   ├── exception/         # Custom checked exceptions
+│   ├── model/             # Person, Donor, PatientRecipient, BloodUnit...
+│   ├── dao/               # JDBC repositories
+│   ├── service/           # Business logic &amp; sync thread
+│   └── ui/                # Swing panels
+└── test/com/lifelink/     # LifeLinkTestSuite.java</div>
+        <div class="card">
+          <h3>OOP &amp; Design Principles Applied</h3>
+          <ul>
+            <li><strong>Inheritance:</strong> Abstract <code>Person</code> extended by <code>Donor</code> and <code>PatientRecipient</code>.</li>
+            <li><strong>Polymorphism:</strong> Overridden <code>getRoleSummary()</code> &amp; <code>GenericDAO&lt;T, ID&gt;</code> implementations.</li>
+            <li><strong>Interfaces:</strong> <code>Eligible</code>, <code>Identifiable&lt;ID&gt;</code>, <code>GenericDAO&lt;T, ID&gt;</code>.</li>
+            <li><strong>Custom Exceptions:</strong> <code>BloodBankException</code>, <code>IneligibleDonorException</code>, <code>InsufficientStockException</code>.</li>
+            <li><strong>Separation of Concerns:</strong> Strict UI &rarr; Service &rarr; DAO &rarr; JDBC boundaries.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="ftr"><span>LifeLink — Blood Donation &amp; Healthcare Management</span><span>Slide 3 / 8</span></div>
+  </section>
+
+  <!-- SLIDE 4: DATABASE DESIGN & JDBC CONNECTIVITY -->
+  <section class="slide">
+    <div class="hdr">
+      <h2>3. Database Design &amp; JDBC Connectivity</h2>
+      <span>Relational Schema &amp; Transactions</span>
+    </div>
+    <div class="content">
+      <div class="er-grid">
+        <div class="er-table">
+          <div class="er-head">donors</div>
+          <div class="er-body">
+            <strong>PK</strong> id : INT (AUTO_INCREMENT)<br/>
+            full_name : VARCHAR(120)<br/>
+            age : INT<br/>
+            phone : VARCHAR(30)<br/>
+            city : VARCHAR(80)<br/>
+            blood_group : VARCHAR(10)<br/>
+            weight_kg : DOUBLE<br/>
+            last_donation_date : DATE<br/>
+            total_donations : INT<br/>
+            available : BOOLEAN
+          </div>
+        </div>
+        <div class="er-table">
+          <div class="er-head">blood_inventory</div>
+          <div class="er-body">
+            <strong>PK</strong> id : INT (AUTO_INCREMENT)<br/>
+            <strong>FK</strong> donor_id &rarr; donors(id)<br/>
+            blood_group : VARCHAR(10)<br/>
+            volume_ml : INT (450)<br/>
+            collected_date : DATE<br/>
+            expiry_date : DATE<br/>
+            status : VARCHAR(20)<br/>
+            <em>(AVAILABLE / ISSUED / EXPIRED)</em>
+          </div>
+        </div>
+        <div class="er-table">
+          <div class="er-head">blood_requests</div>
+          <div class="er-body">
+            <strong>PK</strong> id : INT (AUTO_INCREMENT)<br/>
+            hospital_name : VARCHAR(150)<br/>
+            patient_name : VARCHAR(120)<br/>
+            blood_group : VARCHAR(10)<br/>
+            units_required : INT<br/>
+            urgency : VARCHAR(20)<br/>
+            status : VARCHAR(20)<br/>
+            requested_at : TIMESTAMP
+          </div>
+        </div>
+      </div>
+      <div class="two-col">
+        <div class="card">
+          <h3>JDBC Implementation Highlights</h3>
+          <ul>
+            <li><code>DatabaseManager</code> manages <code>DriverManager.getConnection(...)</code>, auto-creates tables, and seeds demo records on first run.</li>
+            <li>All queries use parameterized <code>PreparedStatement</code> inside <code>try-with-resources</code> to prevent SQL injection and resource leaks.</li>
+            <li><code>GenericDAO&lt;T, Integer&gt;</code> provides unified CRUD across all 3 repositories.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Atomic Transaction Flow (Request Fulfillment)</h3>
+          <ul>
+            <li><code>conn.setAutoCommit(false)</code> begins atomic unit issuance.</li>
+            <li>Queries oldest non-expired compatible units (<code>ORDER BY expiry_date ASC</code>).</li>
+            <li>If stock is short: <code>conn.rollback()</code> + throws <code>InsufficientStockException</code>.</li>
+            <li>Otherwise marks units <code>ISSUED</code>, updates request <code>FULFILLED</code>, and calls <code>conn.commit()</code>.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="ftr"><span>LifeLink — Blood Donation &amp; Healthcare Management</span><span>Slide 4 / 8</span></div>
+  </section>
+
+  <!-- SLIDE 5: CORE JAVA, MULTITHREADING & TESTING -->
+  <section class="slide">
+    <div class="hdr">
+      <h2>4. Core Java, Synchronization &amp; Automated Testing</h2>
+      <span>Code Quality &amp; Verification</span>
+    </div>
+    <div class="content">
+      <div class="three-col">
+        <div class="card">
+          <h3>Collections &amp; Generics</h3>
+          <ul>
+            <li><code>GenericDAO&lt;T, ID&gt;</code> &amp; <code>Identifiable&lt;ID&gt;</code></li>
+            <li>Generic <code>indexById</code> &amp; <code>filterItems</code></li>
+            <li><code>EnumMap&lt;BloodGroup, Integer&gt;</code> for O(1) stock counts</li>
+            <li><code>EnumSet&lt;BloodGroup&gt;</code> for ABO/Rh compatibility</li>
+            <li><code>PriorityQueue&lt;BloodRequest&gt;</code> for triage</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Multithreading &amp; Sync</h3>
+          <ul>
+            <li><code>InventorySyncWorker</code> daemon thread runs every 15s.</li>
+            <li><code>synchronized (stockLock)</code> protects concurrent donations, fulfillments, and expiry sweeps.</li>
+            <li><code>SwingUtilities.invokeLater(...)</code> ensures thread-safe GUI updates.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Automated Test Suite <span class="pill">7 / 7 PASS</span></h3>
+          <ul>
+            <li><code>testPolymorphismAndInheritance</code></li>
+            <li><code>testAboRhCompatibilityMatrix</code></li>
+            <li><code>testDonorEligibilityValidation</code></li>
+            <li><code>testJdbcSeedAndGenerics</code></li>
+            <li><code>testPriorityQueueAndTransactionalFulfillment</code></li>
+            <li><code>testInsufficientStockRollback</code></li>
+            <li><code>testExpiryAuditSweep</code></li>
+          </ul>
+        </div>
+      </div>
+      <div class="code-box">C:\...\healthcaremanagementjava&gt; test.bat
+=== LifeLink Automated Test Suite ===
+[PASS] testPolymorphismAndInheritance
+[PASS] testAboRhCompatibilityMatrix
+[PASS] testDonorEligibilityValidation
+[PASS] testJdbcSeedAndGenerics
+[PASS] testPriorityQueueAndTransactionalFulfillment
+[PASS] testInsufficientStockRollback
+[PASS] testExpiryAuditSweep
+Results: 7 passed, 0 failed</div>
+    </div>
+    <div class="ftr"><span>LifeLink — Blood Donation &amp; Healthcare Management</span><span>Slide 5 / 8</span></div>
+  </section>
+
+  <!-- SLIDE 6: UI SCREENSHOTS PART 1 -->
+  <section class="slide">
+    <div class="hdr">
+      <h2>5. UI/UX Design — Dashboard &amp; Donor Registry</h2>
+      <span>Live Application Screenshots</span>
+    </div>
+    <div class="shot-grid">
+      <div class="shot-card">
+        <img src="screenshots/dashboard.png" alt="Dashboard Screenshot" />
+        <p>Dashboard: Real-Time KPIs, 8-Group Stock Grid &amp; Multithreaded Audit Feed</p>
+      </div>
+      <div class="shot-card">
+        <img src="screenshots/donors.png" alt="Donor Registry Screenshot" />
+        <p>Donors &amp; Eligibility: Registration, Compatibility Filter &amp; 450 ml Donation Recording</p>
+      </div>
+    </div>
+    <div class="ftr"><span>LifeLink — Blood Donation &amp; Healthcare Management</span><span>Slide 6 / 8</span></div>
+  </section>
+
+  <!-- SLIDE 7: UI SCREENSHOTS PART 2 -->
+  <section class="slide">
+    <div class="hdr">
+      <h2>6. UI/UX Design — Inventory &amp; Hospital Requests</h2>
+      <span>Live Application Screenshots</span>
+    </div>
+    <div class="shot-grid">
+      <div class="shot-card">
+        <img src="screenshots/inventory.png" alt="Blood Inventory Screenshot" />
+        <p>Blood Inventory: Expiry Tracking, Sweep Tool &amp; Live ABO/Rh Compatibility Checker</p>
+      </div>
+      <div class="shot-card">
+        <img src="screenshots/requests.png" alt="Hospital Requests Screenshot" />
+        <p>Hospital Requests: Urgency-Prioritized Queue &amp; One-Click Atomic FEFO Fulfillment</p>
+      </div>
+    </div>
+    <div class="ftr"><span>LifeLink — Blood Donation &amp; Healthcare Management</span><span>Slide 7 / 8</span></div>
+  </section>
+
+  <!-- SLIDE 8: SUMMARY & SUBMISSION -->
+  <section class="slide">
+    <div class="hdr">
+      <h2>7. Execution, Innovation &amp; Repository Summary</h2>
+      <span>Ready for Review 2</span>
+    </div>
+    <div class="content">
+      <div class="two-col">
+        <div class="card">
+          <h3>Innovation &amp; Extra Effort</h3>
+          <ul>
+            <li><strong>FEFO Allocation:</strong> Automatically picks the earliest-expiring compatible blood bag first to minimize wastage.</li>
+            <li><strong>Zero-Setup Embedded JDBC:</strong> Runs out-of-the-box with included H2 JAR and one-click scripts (<code>run.bat</code> / <code>run.sh</code>).</li>
+            <li><strong>Live Background Monitor:</strong> Continuous daemon thread auditing expiry &amp; low-stock alerts without blocking the UI.</li>
+            <li><strong>Built-in Test Suite:</strong> Standalone <code>LifeLinkTestSuite</code> verifying OOP, JDBC transactions, and rollbacks.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Quick Start &amp; Repository Links</h3>
+          <ul>
+            <li><strong>GitHub Repo:</strong><br/><code>https://github.com/priyankaatthghara-lab/Health-Management-System</code></li>
+            <li><strong>Run Application:</strong> <code>run.bat</code> (Windows) or <code>./run.sh</code> (Linux/macOS)</li>
+            <li><strong>Run Tests:</strong> <code>test.bat</code> (Windows) or <code>./test.sh</code> (Linux/macOS)</li>
+            <li><strong>Documentation:</strong> Complete setup, schema, and architecture in <code>README.md</code></li>
+          </ul>
+        </div>
+      </div>
+      <div class="card" style="text-align:center; background:#fff1f2; border-color:#fda4af;">
+        <h3 style="margin-bottom:4px;">Thank You!</h3>
+        <p style="font-size:15px; color:#334155;">LifeLink — Built with Java 21, Swing, JDBC &amp; Embedded H2 SQL</p>
+      </div>
+    </div>
+    <div class="ftr"><span>LifeLink — Blood Donation &amp; Healthcare Management</span><span>Slide 8 / 8</span></div>
+  </section>
+
+</body>
+</html>
